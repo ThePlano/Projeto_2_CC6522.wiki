@@ -2,10 +2,52 @@
 
 | Identificação                                      | UC - 01 Logar conta                                                                                                              |
 | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-|**Função** <br>| Realizar login e criar conta|
-|**Atores** <br>| Administrador e usuário interno|
-|**Pré-condição** <br>| Não há|
-|**Pós-condição** <br>| Usuário logado na conta|                                                   |
-| **Fluxo Principal** |1. Usuário preenche e-mail e senha.<br>2. Sistema verifica se os dados digitados pelo usuário são verídicos e se estão no banco de dados.<br>3. Dados são autenticados.<br>4. Usuário adentra a plataforma. |
-| **Fluxo Alternativo**<br> |3a1.1. Dados não existem no banco de dados.<br>2a1.2 Retorna ao passo 2 do Fluxo Principal.<br>7a1.1 Permite a modificação de algum dado apresentado anteriormente no cadastro (Email, senha)<br>7a1.2 Retorna ao passo 7 do Fluxo Principal |
-| **Fluxo de Exceção**<br> |2e1.1. O usuário digita um CPF inválido<br>2e1.2. O Sistema informa que o CPF não existe<br>2e1.3. O usuário corrige o CPF<br>2e1.4. Retorna ao passo 2 do Fluxo Principal<br>2e2.1. O usuário não finaliza o preenchimento das caixas de texto de acordo com o requisitado<br>2e2.2. O Sistema informa que os dados não foram completamente preenchidos<br>2e2.3. Retorna ao passo 2 do Fluxo Principal<br>2e1.1. O usuário preenche dados incorretos (e-mail inexistente e/ou senha muito fraca)<br>2e1.2. O Sistema informa que os dados do cliente não condizem com o requerido<br>2e1.3. O usuário corrige os dados<br>2e1.4. Retorna ao passo 2 do Fluxo Principal |
+|**Função** <br>| Realizar login e criar conta |
+|**Atores** <br>| Administrador e usuário interno |
+|**Pré-condição** <br>| Não há |
+|**Pós-condição** <br>| Usuário logado na conta |                                                   |
+| **Fluxo Principal** |1. Usuário preenche e-mail e senha.<br>2. Sistema verifica se os dados digitados pelo usuário são verídicos e se estão no banco de dados.<br>3. Dados são autenticados.<br>4. Usuário adentra a plataforma.<br>5. Sistema envia logs analíticos (data, horário e evento) para banco de dados. |
+| **Fluxo Alternativo**<br> |3a1.1. Dados não existem .<br>3a1.2 Sistema requere informações do usuário para criar conta.<br>3a1.3 Sistema valida dados inseridos pelo usuário.<br>3a1.4 Sistema registra dados no banco de dados.<br>3a1.5 Retorna para o passo 1.<br>3a2.1 Dados digitados são invalidados.<br>3a2.2 Usuário insere novamente os dados.<br>3a.2.3 Retorna para o passo 2. |
+
+# UC - 02 Gerenciar Acesso Usuário Interno
+| Identificação                                      | UC - 02 Gerenciar acesso usuário interno                                                                                                             |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+|**Função** <br>| Gerenciar o acesso de usuários internos |
+|**Atores** <br>| Administrador e usuário interno |
+|**Pré-condição** <br>| Estar logado no sistema como administrador |
+|**Pós-condição** <br>| Usuários têm acesso apenas à unidade que é permitido |                                                   |
+| **Fluxo Principal** |1. Administrador vai para seção 'permissão de usuários'.<br>2. Administrador escolhe qual unidade da rede ele irá conceder controle.<br>3. Administrador escolhe os usuários internos que terão permissão para acessar o sistema de elevadores de tal unidade a partir do controle definido.<br>4. Usuário interno acessa apenas a unidade que lhe foi concedida. |
+| **Fluxo Alternativo**<br> |3.a1.2 Sistema retorna mensagem de conflito de regras (regra já existente no sistema - usuário, unidade ou rede).<br>3a.1.2 Administrador apaga regra existente<br>3a2.3 Retorna para o passo 3. |
+
+# UC - 03 Gerenciar Acesso Usuário Externo
+
+| Identificação                                      | UC - 03 Gerenciar Acesso Usuário Externo                                                                                                              |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+|**Função** <br>| Gerenciar o acesso de usuários externos |
+|**Atores** <br>| Administrador e usuário externo |
+|**Pré-condição** <br>| Estar logado no sistema como administrador |
+|**Pós-condição** <br>| Usuários têm acesso controlado pelo administrador |                                                   |
+| **Fluxo Principal** |1. Administrador vai para seção 'permissão de usuários'.<br>2. Administrador escolhe qual unidade da rede ele irá conceder controle.<br>3. Sistema verifica se a unidade escolhida possui área VIP.<br>4. Sistema valida a unidade escolhida.<br>5. Administrador escolhe os usuários externos que terão permissão para acessar as áreas VIP's. |
+| **Fluxo Alternativo**<br> |3.a1.2 Sistema retorna mensagem de conflito de regras (regra já existente no sistema - usuário, unidade ou rede).<br>3a.1.2 Administrador apaga regra existente<br>3a2.3 Retorna para o passo 3.<br>4a1.1 Unidade selecionada não possui áreas VIP's.<br>4a1.2 Retorna para o passo 2. |
+
+# UC - 04 Escolher Andar
+
+| Identificação                                      | UC - 04 Escolher andar                                                                                                              |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+|**Função** <br>| Ir para o andar escolhido |
+|**Atores** <br>| Usuário externo |
+|**Pré-condição** <br>| Usuário deve escolher um andar |
+|**Pós-condição** <br>| Usuário é levado para o andar selecionado |                                                   |
+| **Fluxo Principal** |1. Sistema identifica qual o andar em que foi feito a requisição.<br>2. Sistema manda o elevador mais acessível para o andar em que foi requisitado.<br>3. Sistema envia o elevador para o andar pedido.<br>4. Sistema registra log de requisição. |
+| **Fluxo Alternativo**<br> |1a1.1 O sistema está com alerta de emergência ativado.<br> 1a1.2 O sistema envia elevador para local mais seguro. |
+
+# UC - 05 Gerenciar Elevador
+
+| Identificação                                      | UC - 05 Gerenciar elevador                                                                                                              |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+|**Função** <br>| Determinar especificações de cada unidade da rede de hotéis |
+|**Atores** <br>| Administrador |
+|**Pré-condição** <br>| Estar logado no sistema como administrador |
+|**Pós-condição** <br>| Ter especificações de cada unidade registrada no sistema |                                                   |
+| **Fluxo Principal** |1. Administrador seleciona unidade da rede.<br>2. Sistema valida unidade escolhida.<br>3. Administrador insere a quantidade de andares da unidade selecionada.<br>4. Sistema valida que a unidade possui mais de 20 andares.<br>5. Administrador cria regra de divisão dos elevadores em relação aos andares. |
+| **Fluxo Alternativo**<br> |2a1.1 O sistema informa que a unidade escolhida possui menos de 20 andares (não se aplica à regra).<br> 1a1.2 Retorna para o passo 1. |
