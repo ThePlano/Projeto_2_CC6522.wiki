@@ -51,3 +51,13 @@
 |**Pós-condição** <br>| Ter especificações de cada unidade registrada no sistema |                                                   |
 | **Fluxo Principal** |1. Administrador seleciona unidade da rede.<br>2. Sistema valida unidade escolhida.<br>3. Administrador insere a quantidade de andares da unidade selecionada.<br>4. Sistema valida que a unidade possui mais de 20 andares.<br>5. Administrador cria regra de divisão dos elevadores em relação aos andares. |
 | **Fluxo Alternativo**<br> |2a1.1 O sistema informa que a unidade escolhida possui menos de 20 andares (não se aplica à regra).<br> 1a1.2 Retorna para o passo 1. |
+
+# UC - 06 Indicador do Elevador
+| Identificação                                      | UC - 06 Indicador do elevador                                                                                                              |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+|**Função** <br>| Mostrar os andares que foram escolhidos e o sentido do elevador |
+|**Atores** <br>| Usuário externo |
+|**Pré-condição** <br>| Ter um andar requisitado  |
+|**Pós-condição** <br>| Ter especificações de cada unidade registrada no sistema |                                                   |
+| **Fluxo Principal** |1. Administrador seleciona unidade da rede.<br>2. Sistema valida unidade escolhida.<br>3. Administrador insere a quantidade de andares da unidade selecionada.<br>4. Sistema valida que a unidade possui mais de 20 andares.<br>5. Administrador cria regra de divisão dos elevadores em relação aos andares. |
+| **Fluxo Alternativo**<br> |2a1.1 O sistema informa que a unidade escolhida possui menos de 20 andares (não se aplica à regra).<br> 1a1.2 Retorna para o passo 1. |
