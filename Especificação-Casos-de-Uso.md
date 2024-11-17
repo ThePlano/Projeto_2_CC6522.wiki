@@ -58,6 +58,16 @@
 |**Função** <br>| Mostrar os andares que foram escolhidos e o sentido do elevador |
 |**Atores** <br>| Usuário externo |
 |**Pré-condição** <br>| Ter um andar requisitado  |
-|**Pós-condição** <br>| Ter especificações de cada unidade registrada no sistema |                                                   |
-| **Fluxo Principal** |1. Administrador seleciona unidade da rede.<br>2. Sistema valida unidade escolhida.<br>3. Administrador insere a quantidade de andares da unidade selecionada.<br>4. Sistema valida que a unidade possui mais de 20 andares.<br>5. Administrador cria regra de divisão dos elevadores em relação aos andares. |
-| **Fluxo Alternativo**<br> |2a1.1 O sistema informa que a unidade escolhida possui menos de 20 andares (não se aplica à regra).<br> 1a1.2 Retorna para o passo 1. |
+|**Pós-condição** <br>| Exibir qual/quais andares foram selecionados |                                                   |
+| **Fluxo Principal** |1. Sistema exibe no display externo o andar.<br>2. Usuário escolhe o andar que deseja ir.<br>3. Sistema registra no display interno os andares que foram requisitados no display interno.<br>4. Sistema exibe em cada andar o sentido do elevador (subindo ou descendo). |
+| **Fluxo Alternativo**<br> |Não possui |
+
+# UC - 07 Alertar emergência
+| Identificação                                      | UC - 07 Alertar emergência                                                                                                              |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+|**Função** <br>| Evacuar o elevador em caso de emergência |
+|**Atores** <br>| Administrador, usuário interno e usuário externo |
+|**Pré-condição** <br>| Ocorrer uma das emergências já definidas pelo administrador |
+|**Pós-condição** <br>| Ter todos os elevadores evacuados |                                                   |
+| **Fluxo Principal** |1. Sistema identifica alerta de incêndio<br>2. Sistema envia todos os elevadores para o térreo.<br>3. Sistema abre todas as portas dos elevadores e as mantém abertas. |
+| **Fluxo Alternativo**<br> |1a1.1 Usuário aperta o botão de alerta do elevador.<br>1a1.2 Usuário entra em contato com as pessoas que estão dentro do elevador que foi acionado o alerta por interfone.<br>1a1.3 O usuário confirma a emergência.<br>1a1.4 Usuário aciona o modo emergência do elevador.<br>1a1.5 Sistema envia o elevador para o andar mais próximo e abre as portas.<br>1a1.6 Sistema aguarda o identificador de capacidade de carga do elevador ficar zerado.<br>1a1.7 Sistema fecha as portas do elevador.<br>1a2.1 Identificador de capacidade de carga passa seu limite máximo.<br>1a2.2 Sistema liga o sinalizador interno do elevador indicando que a capacidade máxima de carga foi atingida.<br>1a2.3 Sistema envia alerta para sala de controle.<br>1a2.4 Usuário informa por interfone que a carga foi excedida e que o elevador só irá funcionar quando a capacidade de carga voltar para a capacidade permitida. |
