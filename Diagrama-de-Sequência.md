@@ -25,3 +25,15 @@
 ## 6 - Indicador do Elevador
 <br><br>
 ![Diagrama](https://raw.githubusercontent.com/ThePlano/Projeto-CC5511---ENGENHARIA-DE-SOFTWARE/refs/heads/main/pj2_diagrama_sequencia_mostrar_display.png)
+
+## 7.1 - Alertar Emergência (Incêndio)
+<br><br>
+![Diagrama](https://raw.githubusercontent.com/ThePlano/Projeto-CC5511---ENGENHARIA-DE-SOFTWARE/refs/heads/main/pj2_diagrama_sequencia_alerta_incendio.png)
+
+## 7.2 - Alertar Emergência (Botão de Emergência)
+<br><br>
+![Diagrama](https://raw.githubusercontent.com/ThePlano/Projeto-CC5511---ENGENHARIA-DE-SOFTWARE/refs/heads/main/pj2_diagrama_sequencia_alerta_emergencia.png)
+
+## 7.3 - Alertar Emergência (Excesso de Carga)
+<br><br>
+![Diagrama](https://raw.githubusercontent.com/ThePlano/Projeto-CC5511---ENGENHARIA-DE-SOFTWARE/refs/heads/main/pj2_diagrama_sequencia_alerta_carga.png)
