@@ -17,3 +17,11 @@
 ## 4 - Escolher Andar
 <br><br>
 ![Diagrama](https://raw.githubusercontent.com/ThePlano/Projeto-CC5511---ENGENHARIA-DE-SOFTWARE/refs/heads/main/pj2_diagrama_sequencia_chamar_elevador.png)
+
+## 5 - Gerenciar Elevador
+<br><br>
+![Diagrama](https://raw.githubusercontent.com/ThePlano/Projeto-CC5511---ENGENHARIA-DE-SOFTWARE/refs/heads/main/pj2_diagrama_sequencia_gerenciar_elevador.png)
+
+## 6 - Indicador do Elevador
+<br><br>
+![Diagrama](https://raw.githubusercontent.com/ThePlano/Projeto-CC5511---ENGENHARIA-DE-SOFTWARE/refs/heads/main/pj2_diagrama_sequencia_mostrar_display.png)
