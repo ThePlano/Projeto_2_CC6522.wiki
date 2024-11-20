@@ -1,0 +1,1 @@
+![Diagrama](https://raw.githubusercontent.com/ThePlano/Projeto-CC5511---ENGENHARIA-DE-SOFTWARE/main/pj2_diagrama_classe.png)
